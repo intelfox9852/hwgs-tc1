@@ -12,7 +12,7 @@
 <label for="layer">地表底图</label><select id="layer"><option value="ai">卫片 · AI 增强 ×2</option><option value="original">原始卫片</option><option value="map">施工图地形</option><option value="off">隐藏地表</option></select>
 <div class="buttons"><button id="overview">全线</button><button id="plan">俯视</button><button id="under">侧视</button><button id="measure">测距</button></div>
 <div class="checks"><label><input type="checkbox" id="road" checked>主线与匝道</label><label><input type="checkbox" id="structure" checked>桥涵构造</label><label><input type="checkbox" id="pile" checked>设计桩位</label></div>
-<div class="checks"><label><input type="checkbox" id="quadWire">四边形线框</label></div>
+<div class="checks"><label><input type="checkbox" id="quadWire">四边形线框</label><span id="wireOptions" hidden><label><input type="checkbox" id="wireOnly">仅显示线框</label></span></div>
 <div id="info"><h3>太仓施工先导段</h3><p>选择桥梁或点击构件，查看桩号、尺寸与图纸依据。</p></div>
 <details><summary>地形与影像依据</summary><p id="source"></p><p><a href="registration.json" download="太仓全线影像配准残差.json" style="color:inherit">下载同名点坐标及逐点残差</a></p></details>
 </aside><button id="restore" hidden>工程浏览</button>
@@ -37,7 +37,7 @@
  retry.onclick=function(){location.reload();};
  window.addEventListener('error',function(e){if(api.state==='boot'&&e.message)fallback('三维组件启动失败');});
  stage('正在打开三维组件');
- var script=document.createElement('script');script.src='viewer-bundle.js?v=3fa3ecc12f2d';
+ var script=document.createElement('script');script.src='viewer-bundle.js?v=3ffed915751c';
  script.onerror=function(){fallback('三维组件下载失败');};document.body.appendChild(script);
 })();
 </script></body></html>
