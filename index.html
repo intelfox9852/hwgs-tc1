@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://services.arcgisonline.com" crossorigin><title>太仓先导段 · 全线工程模型</title><link rel="icon" href="data:,"><link rel="stylesheet" href="style.css?v=boot4">
+</head><body class="boot">
+<main id="scene" aria-label="太仓先导段三维工程场景"></main>
+<iframe id="quickPlan" src="plan.html" title="太仓先导段施工图平面"></iframe>
+<div id="maplabels" aria-hidden="true"></div>
+<header><div class="symbol">G<span>4221</span></div><div><small>沪武高速公路太仓至常州段扩建工程</small><h1>太仓先导段<span>全线工程模型</span></h1></div><div class="ext">HWK-TC1<br><b>K0+000 — K9+600</b></div></header>
+<aside id="panel"><div class="top"><h2>工程浏览</h2><button id="fold" title="收起面板" aria-label="收起面板">‹</button></div>
+<label for="bridge">桥梁定位</label><select id="bridge"><option value="">全线总览</option></select>
+<label for="chain">主线桩号 <output id="chainLabel">K0+000</output></label><input id="chain" type="range" min="0" max="9600" value="0" step="10">
+<label for="layer">地表底图</label><select id="layer"><option value="ai">卫片 · AI 增强 ×2</option><option value="original">原始卫片</option><option value="map">施工图地形</option><option value="off">隐藏地表</option></select>
+<div class="buttons"><button id="overview">全线</button><button id="plan">俯视</button><button id="under">侧视</button><button id="measure">测距</button></div>
+<div class="checks"><label><input type="checkbox" id="road" checked>主线与匝道</label><label><input type="checkbox" id="structure" checked>桥涵构造</label><label><input type="checkbox" id="pile" checked>设计桩位</label></div>
+<div class="checks"><label><input type="checkbox" id="quadWire">四边形线框</label></div>
+<div id="info"><h3>太仓施工先导段</h3><p>选择桥梁或点击构件，查看桩号、尺寸与图纸依据。</p></div>
+<details><summary>地形与影像依据</summary><p id="source"></p><p><a href="registration.json" download="太仓全线影像配准残差.json" style="color:inherit">下载同名点坐标及逐点残差</a></p></details>
+</aside><button id="restore" hidden>工程浏览</button>
+<footer><span id="status" role="status">全线施工图平面 · 可按桥梁定位</span><button id="retry3d" hidden>重新打开三维</button><small id="credit">图纸地形 · 1985 国家高程基准</small></footer>
+<script>
+(function(){
+ var status=document.getElementById('status'),retry=document.getElementById('retry3d'),watch;
+ function fallback(message){
+   if(api.state==='fallback')return;
+   clearTimeout(watch);api.state='fallback';document.body.className='boot fallback';
+   status.textContent=message+' · 已切换施工图平面';retry.hidden=false;
+   document.getElementById('credit').textContent='施工图地形 · 1985 国家高程基准';
+ }
+ function stage(message){
+   if(api.state!=='boot')return;status.textContent=message+' · 可先浏览施工图平面';
+   clearTimeout(watch);watch=setTimeout(function(){fallback('三维启动超时');},25000);
+ }
+ var api=window.tcBoot={state:'boot',stage:stage,fail:fallback,ready:function(){
+   if(api.state!=='boot')return false;clearTimeout(watch);api.state='ready';
+   document.body.className='ready';return true;
+ }};
+ retry.onclick=function(){location.reload();};
+ window.addEventListener('error',function(e){if(api.state==='boot'&&e.message)fallback('三维组件启动失败');});
+ stage('正在打开三维组件');
+ var script=document.createElement('script');script.src='viewer-bundle.js?v=3fa3ecc12f2d';
+ script.onerror=function(){fallback('三维组件下载失败');};document.body.appendChild(script);
+})();
+</script></body></html>
+

@@ -1,0 +1,2 @@
+FSRCNN x2: original weights by Saafke, github.com/Saafke/FSRCNN_Tensorflow. Converted to ONNX with row-major pixel shuffle in the web worker. See FSRCNN-LICENSE.txt.
+ONNX Runtime Web 1.20.1 by Microsoft. See ONNX-LICENSE.txt.
